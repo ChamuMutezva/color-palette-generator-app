@@ -1,193 +1,228 @@
 @import "tailwindcss";
 
 :root {
-  --neutral-0: #FFFFFF;
-  --neutral-50: #F7F8F6;
-  --neutral-75: #EEF0EE;
-  --neutral-100: #ECEFEC;
-  --neutral-200: #DDE1DD;
-  --neutral-400: #959ca4;
-  --neutral-500: #7A828B;
-  --neutral-550: #7378B5;
-  --neutral-600: #545B63;
-  --neutral-750: #33373E;
-  --neutral-800: #2A2E34;
-  --neutral-850: #212429;
-  --neutral-900: #1B1F24;
-  --neutral-950: #17191C;
-  --violet-300: #8B92F0;
-  --violet-600: #6A2BC9;
-  --green-400: #58B374;
-  --green-700: #1E7A3E;
-  --neutral-alpha-10: #1B1F241A;
-  --neutral-alpha-13: #1B1F2421;
-  --neutral-alpha-14: #1B1F2424;
-  --neutral-alpha-15: #1B1F2426;
-  --black-alpha-45: #00000073;
-  --black-alpha-50: #00000080;
-  --neutral-alpha-light-18: #EEF0EE2E;
-  --white-alpha-15: #FFFFFF26;
-  --spacing-0: 0px;
-  --spacing-050: 4px;
-  --spacing-100: 8px;
-  --spacing-150: 12px;
-  --spacing-200: 16px;
-  --spacing-250: 20px;
-  --spacing-300: 24px;
-  --spacing-400: 32px;
-  --spacing-500: 40px;
-  --spacing-600: 48px;
-  --spacing-700: 56px;
-  --spacing-800: 64px;
-  --spacing-900: 72px;
-  --spacing-1000: 80px;
-  --corner-radius-0: 0px;
-  --corner-radius-8: 8px;
-  --corner-radius-12: 12px;
-  --corner-radius-13: 13px;
-  --corner-radius-16: 16px;
-  --corner-radius-17: 17px;
-  --corner-radius-19: 19px;
-  --corner-radius-20: 20px;
-  --corner-radius-21: 21px;
-  --corner-radius-full: 9999px;
-  --background: #F7F8F6;
-  --foreground: #171717;
+    --neutral-0: #ffffff;
+    --neutral-50: #f7f8f6;
+    --neutral-75: #eef0ee;
+    --neutral-100: #ecefec;
+    --neutral-200: #dde1dd;
+    --neutral-400: #959ca4;
+    --neutral-500: #7a828b;
+    --neutral-550: #7378b5;
+    --neutral-600: #545b63;
+    --neutral-750: #33373e;
+    --neutral-800: #2a2e34;
+    --neutral-850: #212429;
+    --neutral-900: #1b1f24;
+    --neutral-950: #17191c;
+    --violet-300: #8b92f0;
+    --violet-600: #6a2bc9;
+    --green-400: #58b374;
+    --green-700: #1e7a3e;
+    --neutral-alpha-10: #1b1f241a;
+    --neutral-alpha-13: #1b1f2421;
+    --neutral-alpha-14: #1b1f2424;
+    --neutral-alpha-15: #1b1f2426;
+    --black-alpha-45: #00000073;
+    --black-alpha-50: #00000080;
+    --neutral-alpha-light-18: #eef0ee2e;
+    --white-alpha-15: #ffffff26;
+    --spacing-0: 0px;
+    --spacing-050: 4px;
+    --spacing-100: 8px;
+    --spacing-150: 12px;
+    --spacing-200: 16px;
+    --spacing-250: 20px;
+    --spacing-300: 24px;
+    --spacing-400: 32px;
+    --spacing-500: 40px;
+    --spacing-600: 48px;
+    --spacing-700: 56px;
+    --spacing-800: 64px;
+    --spacing-900: 72px;
+    --spacing-1000: 80px;
+    --corner-radius-0: 0px;
+    --corner-radius-8: 8px;
+    --corner-radius-12: 12px;
+    --corner-radius-13: 13px;
+    --corner-radius-16: 16px;
+    --corner-radius-17: 17px;
+    --corner-radius-19: 19px;
+    --corner-radius-20: 20px;
+    --corner-radius-21: 21px;
+    --corner-radius-full: 9999px;
+    --background: #f7f8f6;
+    --foreground: #171717;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-funnel-sans: var(--font-funnel-sans), sans-serif;
-  --font-display-sans: var(--font-display-sans), sans-serif;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-funnel-sans: var(--font-funnel-sans), sans-serif;
+    --font-display-sans: var(--font-display-sans), sans-serif;
 }
 
 .text-preset-1 {
-  font-family: var(--font-funnel-sans);
-  font-weight: 700;
-  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+    font-family: var(--font-funnel-sans);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
 }
 
 .text-preset-2 {
-  font-family: var(--font-funnel-sans);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+    font-family: var(--font-funnel-sans);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
 }
 
 .text-preset-3 {
-  font-family: var(--font-funnel-display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 1rem + 0.5vw, 1.75rem);
-  line-height: 1.2;
-  letter-spacing: 0em;
-  text-transform: lowercase;
+    font-family: var(--font-funnel-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1rem + 0.5vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: 0em;
+    text-transform: lowercase;
 }
 
 .text-preset-4 {
-  -font-family: var(--font-funnel-display);
-  font-weight: 700;
-  font-size: 1.75rem;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+    -font-family: var(--font-funnel-display);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 }
 
 .text-preset-5 {
-  font-family: var(--font-funnel-display);
-  font-weight: 700;
-  font-size: 1.375rem;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+    font-family: var(--font-funnel-display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
 }
 
-/* app/globals.css */
 .text-preset-6 {
-  font-family: var(--font-funnel-sans);
-  font-weight: 400;
-  font-size: 1.1875rem; /* 19px */
-  line-height: 1.5; /* 150% */
-  letter-spacing: 0;
+    font-family: var(--font-funnel-sans);
+    font-weight: 400;
+    font-size: 1.1875rem; /* 19px */
+    line-height: 1.5; /* 150% */
+    letter-spacing: 0;
 }
 
 .text-preset-6-bold {
-  font-family: var(--font-funnel-sans);
-  font-weight: 700;
-  font-size: 1.1875rem; /* 19px */
-  line-height: 1.5; /* 150% */
-  letter-spacing: 0;
+    font-family: var(--font-funnel-sans);
+    font-weight: 700;
+    font-size: 1.1875rem; /* 19px */
+    line-height: 1.5; /* 150% */
+    letter-spacing: 0;
 }
 
 .text-preset-6-tight {
-  font-family: var(--font-funnel-sans);
-  font-weight: 700;
-  font-size: 1.1875rem; /* 19px */
-  line-height: 1.5; /* 150% */
-  letter-spacing: -0.02em; /* -2% (-0.38px at 19px) */
+    font-family: var(--font-funnel-sans);
+    font-weight: 700;
+    font-size: 1.1875rem; /* 19px */
+    line-height: 1.5; /* 150% */
+    letter-spacing: -0.02em; /* -2% (-0.38px at 19px) */
 }
 
 .text-preset-7 {
-  font-family: var(--font-funnel-sans);
-  font-weight: 400;
-  font-size: 1rem; /* 16px */
-  line-height: 1.55; /* 155% */
-  letter-spacing: 0;
+    font-family: var(--font-funnel-sans);
+    font-weight: 400;
+    font-size: 1rem; /* 16px */
+    line-height: 1.55; /* 155% */
+    letter-spacing: 0;
 }
 
 .text-preset-7-bold {
-  font-family: var(--font-funnel-sans);
-  font-weight: 700;
-  font-size: 1rem; /* 16px */
-  line-height: 1.55; /* 155% */
-  letter-spacing: 0;
+    font-family: var(--font-funnel-sans);
+    font-weight: 700;
+    font-size: 1rem; /* 16px */
+    line-height: 1.55; /* 155% */
+    letter-spacing: 0;
 }
 
 .text-preset-8 {
-  font-family: var(--font-funnel-sans);
-  font-weight: 400;
-  font-size: 0.875rem; /* 14px */
-  line-height: 1.45; /* 145% */
-  letter-spacing: 0;
+    font-family: var(--font-funnel-sans);
+    font-weight: 400;
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.45; /* 145% */
+    letter-spacing: 0;
 }
 
 .text-preset-8-bold {
-  font-family: var(--font-funnel-sans);
-  font-weight: 700;
-  font-size: 0.875rem; /* 14px */
-  line-height: 1.45; /* 145% */
-  letter-spacing: 0;
+    font-family: var(--font-funnel-sans);
+    font-weight: 700;
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.45; /* 145% */
+    letter-spacing: 0;
 }
 
-/* app/globals.css */
 .text-preset-9 {
-  font-family: var(--font-funnel-sans), sans-serif;
-  font-weight: 700;
-  font-size: 0.8125rem; /* 13px */
-  line-height: 1.3; /* 130% */
-  letter-spacing: 0.02em; /* 2% (0.26px at 13px) */
+    font-family: var(--font-funnel-sans), sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem; /* 13px */
+    line-height: 1.3; /* 130% */
+    letter-spacing: 0.02em; /* 2% (0.26px at 13px) */
 }
 
 .text-preset-9-hex {
-  font-family: var(--font-funnel-sans), sans-serif;
-  font-weight: 700;
-  font-size: 0.8125rem; /* 13px */
-  line-height: 1.3; /* 130% */
-  letter-spacing: 0;
+    font-family: var(--font-funnel-sans), sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem; /* 13px */
+    line-height: 1.3; /* 130% */
+    letter-spacing: 0;
+}
+
+.layout-container {
+    width: 100%;
+    max-width: 94rem; /* 1504px content max */
+    margin-inline: auto;
+    padding-inline: 0.75rem; /* 12px mobile margin */
+    min-height: 100vh;
+}
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem; /* 8px mobile gutter */
+    min-height: 100vh;
+}
+
+.grid-item {
+    background-color: red;
+}
+
+/* Tablet (768px+) */
+@media (min-width: 48rem) {
+    .layout-container {
+        padding-inline: 2rem; /* 32px tablet margin */
+    }
+
+    .layout-grid {
+        gap: 0.75rem; /* 12px tablet gutter */
+    }
+}
+
+/* Desktop (1440px+ or 1024px+ depending on when you want desktop padding) */
+@media (min-width: 90rem) {
+    .layout-container {
+        padding-inline: 3rem; /* 48px desktop margin */
+    }
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ededed;
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
 }
