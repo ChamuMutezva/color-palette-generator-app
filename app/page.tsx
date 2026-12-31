@@ -6,10 +6,11 @@ async function PaletteLoader({
 }: Readonly<{
     searchParams: Promise<{ type?: string; colors?: string }>;
 }>) {
-    const params = await searchParams;   
+    const params = await searchParams;
 
     return (
-        <PaletteGenerator          
+        <PaletteGenerator
+            key={`${params.type ?? ""}-${params.colors ?? ""}`}
             initialType={params.type}
             initialColors={params.colors}
         />

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Logo from "/public/assets/images/logo.svg";
 import Undo from "/public/assets/images/icon-undo.svg";
 import Redo from "/public/assets/images/icon-redo.svg";
@@ -29,8 +28,7 @@ function Header({
     canRedo = false,
 }: Readonly<HeaderProps>) {
     const [copyMenuOpen, setCopyMenuOpen] = useState(false);
-    const copyMenuRef = useRef<HTMLDivElement>(null);
-    const router = useRouter();
+    const copyMenuRef = useRef<HTMLDivElement>(null);    
 
     // Preserve query string (?type=…&colors=…) when navigating between pages.
     const handleLinkClick = (
@@ -42,12 +40,12 @@ function Header({
         const target = path + search;
 
         if (current === target) {
-            e.preventDefault(); // no-op navigation
+            e.preventDefault(); 
             return;
         }
         if (search) {
             e.preventDefault();
-            router.push(target);
+            window.location.href = target;
         }
         // If there are no search params, let the default <Link> behavior run.
     };
@@ -164,6 +162,7 @@ function Header({
             <div className="grid col-span-2 md:col-span-1 grid-cols-2 gap-4 p-1 backdrop-blur-[1px] md:col-start-2 md:row-start-1">
                 <Link
                     href="/"
+                    prefetch={false}
                     onClick={(e) => handleLinkClick(e, "/")}
                     className="rounded-full border-2 py-2 text-xs font-medium flex items-center justify-center gap-1 text-neutral-900"
                 >
@@ -172,6 +171,7 @@ function Header({
                 </Link>
                 <Link
                     href="/preview"
+                    prefetch={false}
                     onClick={(e) => handleLinkClick(e, "/preview")}
                     className="rounded-full py-3 text-xs font-medium text-neutral-700 flex items-center justify-center gap-1 transition-colors hover:bg-neutral-200/80"
                 >

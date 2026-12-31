@@ -9,6 +9,7 @@ async function PreviewLoader({
     const params = await searchParams;
     return (
         <PalettePreview
+            key={`${params.type ?? ""}-${params.colors ?? ""}`}
             initialType={params.type}
             initialColors={params.colors}
         />
