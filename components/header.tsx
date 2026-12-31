@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Logo from "/public/assets/images/logo.svg";
@@ -7,7 +10,47 @@ import CopyAll from "/public/assets/images/icon-copy-all.svg";
 import Palette from "/public/assets/images/icon-palette.svg";
 import Preview from "/public/assets/images/icon-preview.svg";
 
-function Header() {
+export type CopyFormat = "css" | "hex" | "link";
+
+interface HeaderProps {
+    onCopyAll?: (format: CopyFormat) => void;
+    onUndo?: () => void;
+    onRedo?: () => void;
+    canUndo?: boolean;
+    canRedo?: boolean;
+}
+
+function Header({
+    onCopyAll,
+    onUndo,
+    onRedo,
+    canUndo = false,
+    canRedo = false,
+}: Readonly<HeaderProps>) {
+    const [copyMenuOpen, setCopyMenuOpen] = useState(false);
+    const copyMenuRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!copyMenuOpen) return;
+        const handleClickOutside = (e: MouseEvent) => {
+            if (
+                copyMenuRef.current &&
+                !copyMenuRef.current.contains(e.target as Node)
+            ) {
+                setCopyMenuOpen(false);
+            }
+        };
+        const handleEscape = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setCopyMenuOpen(false);
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        document.addEventListener("keydown", handleEscape);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+            document.removeEventListener("keydown", handleEscape);
+        };
+    }, [copyMenuOpen]);
+
     return (
         <header className="grid grid-cols-2 gap-4 md:grid-cols-3 items-center justify-between">
             <div className="w-31 overflow-hidden sm:w-54.5 md:overflow-visible">
@@ -19,29 +62,80 @@ function Header() {
                     loading="eager"
                     className="h-8.5 w-54.5 max-w-none"
                 />
+                <span className="sr-only">Paintbox</span>
             </div>
             <div className="flex items-center justify-end gap-3 md:col-start-3 md:row-start-1">
                 <button
                     type="button"
                     aria-label="Undo"
-                    className="rounded-full p-2 transition-colors hover:bg-neutral-200/80"
+                     onClick={onUndo}
+                    disabled={!canUndo}
+                    className="rounded-full p-2 transition-colors hover:bg-neutral-200/80 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
                 >
                     <Image src={Undo} alt="" width={20} height={20} />
                 </button>
                 <button
                     type="button"
                     aria-label="Redo"
-                    className="rounded-full p-2 transition-colors hover:bg-neutral-200/80"
+                    onClick={onRedo}
+                    disabled={!canRedo}
+                    className="rounded-full p-2 transition-colors hover:bg-neutral-200/80 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
                 >
                     <Image src={Redo} alt="" width={20} height={20} />
                 </button>
-                <button
-                    type="button"
-                    aria-label="Copy All"
-                    className="rounded-full p-2 transition-colors hover:bg-neutral-200/80"
-                >
-                    <Image src={CopyAll} alt="" width={20} height={20} />
-                </button>
+                <div className="relative" ref={copyMenuRef}>
+                    <button
+                        type="button"
+                        aria-label="Copy palette"
+                        aria-haspopup="menu"
+                        aria-expanded={copyMenuOpen}
+                        onClick={() => setCopyMenuOpen((o) => !o)}
+                        className="rounded-full p-2 transition-colors hover:bg-neutral-200/80"
+                    >
+                        <Image src={CopyAll} alt="" width={20} height={20} />
+                    </button>
+                    {copyMenuOpen && (
+                        <div
+                            role="menu"
+                            aria-label="Copy options"
+                            className="absolute right-0 top-full z-50 mt-1 min-w-56 rounded-xl border border-neutral-200 bg-white p-1 shadow-lg"
+                        >
+                            <button
+                                role="menuitem"
+                                type="button"
+                                onClick={() => {
+                                    onCopyAll?.("css");
+                                    setCopyMenuOpen(false);
+                                }}
+                                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-neutral-900 hover:bg-neutral-100"
+                            >
+                                Copy as CSS variables
+                            </button>
+                            <button
+                                role="menuitem"
+                                type="button"
+                                onClick={() => {
+                                    onCopyAll?.("hex");
+                                    setCopyMenuOpen(false);
+                                }}
+                                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-neutral-900 hover:bg-neutral-100"
+                            >
+                                Copy as hex codes
+                            </button>
+                            <button
+                                role="menuitem"
+                                type="button"
+                                onClick={() => {
+                                    onCopyAll?.("link");
+                                    setCopyMenuOpen(false);
+                                }}
+                                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-neutral-900 hover:bg-neutral-100"
+                            >
+                                Copy link to palette
+                            </button>
+                        </div>
+                    )}
+                </div>
             </div>
 
             {/* Segmented control: Palette | Preview */}
