@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Logo from "/public/assets/images/logo.svg";
 import Undo from "/public/assets/images/icon-undo.svg";
 import Redo from "/public/assets/images/icon-redo.svg";
@@ -29,6 +30,27 @@ function Header({
 }: Readonly<HeaderProps>) {
     const [copyMenuOpen, setCopyMenuOpen] = useState(false);
     const copyMenuRef = useRef<HTMLDivElement>(null);
+    const router = useRouter();
+
+    // Preserve query string (?type=…&colors=…) when navigating between pages.
+    const handleLinkClick = (
+        e: React.MouseEvent<HTMLAnchorElement>,
+        path: string,
+    ) => {
+        const search = window.location.search;
+        const current = window.location.pathname + search;
+        const target = path + search;
+
+        if (current === target) {
+            e.preventDefault(); // no-op navigation
+            return;
+        }
+        if (search) {
+            e.preventDefault();
+            router.push(target);
+        }
+        // If there are no search params, let the default <Link> behavior run.
+    };
 
     useEffect(() => {
         if (!copyMenuOpen) return;
@@ -68,7 +90,7 @@ function Header({
                 <button
                     type="button"
                     aria-label="Undo"
-                     onClick={onUndo}
+                    onClick={onUndo}
                     disabled={!canUndo}
                     className="rounded-full p-2 transition-colors hover:bg-neutral-200/80 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
                 >
@@ -142,6 +164,7 @@ function Header({
             <div className="grid col-span-2 md:col-span-1 grid-cols-2 gap-4 p-1 backdrop-blur-[1px] md:col-start-2 md:row-start-1">
                 <Link
                     href="/"
+                    onClick={(e) => handleLinkClick(e, "/")}
                     className="rounded-full border-2 py-2 text-xs font-medium flex items-center justify-center gap-1 text-neutral-900"
                 >
                     <span className="text-preset-8-bold">Palette</span>
@@ -149,6 +172,7 @@ function Header({
                 </Link>
                 <Link
                     href="/preview"
+                    onClick={(e) => handleLinkClick(e, "/preview")}
                     className="rounded-full py-3 text-xs font-medium text-neutral-700 flex items-center justify-center gap-1 transition-colors hover:bg-neutral-200/80"
                 >
                     <span className="text-preset-8-bold">Preview</span>

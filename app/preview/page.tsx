@@ -1,15 +1,43 @@
-import FiveColumnBackdrop from "@/components/FiveColumnBackdrop";
-import Header from "@/components/header";
+import { Suspense } from "react";
+import PalettePreview from "@/components/PalettePreview";
 
-function Page() {
+async function PreviewLoader({
+    searchParams,
+}: Readonly<{
+    searchParams: Promise<{ type?: string; colors?: string }>;
+}>) {
+    const params = await searchParams;
     return (
-        <div className="relative mx-auto min-h-dvh w-full overflow-hidden bg-[#faf7f5]">
-            <FiveColumnBackdrop />
-            <div className="relative z-10 flex min-h-dvh flex-col gap-4 justify-between pt-5 pb-3">
-                <Header />
+        <PalettePreview
+            initialType={params.type}
+            initialColors={params.colors}
+        />
+    );
+}
+
+export default function Page({
+    searchParams,
+}: Readonly<{
+    searchParams: Promise<{ type?: string; colors?: string }>;
+}>) {
+    return (
+        <Suspense fallback={<PreviewSkeleton />}>
+            <PreviewLoader searchParams={searchParams} />
+        </Suspense>
+    );
+}
+
+function PreviewSkeleton() {
+    return (
+        <div className="flex min-h-dvh items-center justify-center bg-[#faf7f5]">
+            <div className="flex gap-3">
+                {Array.from({ length: 5 }).map((_, i) => (
+                    <div
+                        key={i}
+                        className="h-40 w-16 animate-pulse rounded-2xl bg-neutral-200 lg:h-[80vh] lg:w-full"
+                    />
+                ))}
             </div>
         </div>
     );
 }
-
-export default Page;
